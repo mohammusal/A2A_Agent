@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual envs
+.venv/
+venv/
+
+# Secrets
+.env
+
+# Editors
+.vscode/
+.idea/
+
+# uv
+# (keep uv.lock checked in)

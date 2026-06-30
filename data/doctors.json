@@ -1,0 +1,74 @@
+[
+  {
+    "id": "doc-001",
+    "name": "Dr. Sarah Chen",
+    "specialty": "Psychiatrist",
+    "phone": "+1-512-555-0142",
+    "address": {
+      "street": "1200 Lavaca St, Suite 400",
+      "city": "Austin",
+      "state": "TX",
+      "zip": "78701"
+    }
+  },
+  {
+    "id": "doc-002",
+    "name": "Dr. Michael Alvarez",
+    "specialty": "Psychiatrist",
+    "phone": "+1-512-555-0177",
+    "address": {
+      "street": "2500 W 6th St",
+      "city": "Austin",
+      "state": "TX",
+      "zip": "78703"
+    }
+  },
+  {
+    "id": "doc-003",
+    "name": "Dr. Priya Natarajan",
+    "specialty": "Pediatrician",
+    "phone": "+1-217-555-0188",
+    "address": {
+      "street": "415 N Grand Ave E",
+      "city": "Springfield",
+      "state": "IL",
+      "zip": "62701"
+    }
+  },
+  {
+    "id": "doc-004",
+    "name": "Dr. Robert Kim",
+    "specialty": "Psychiatrist",
+    "phone": "+1-617-555-0123",
+    "address": {
+      "street": "55 Fruit St",
+      "city": "Boston",
+      "state": "MA",
+      "zip": "02114"
+    }
+  },
+  {
+    "id": "doc-005",
+    "name": "Dr. Emily Thompson",
+    "specialty": "Cardiologist",
+    "phone": "+1-617-555-0156",
+    "address": {
+      "street": "75 Francis St",
+      "city": "Boston",
+      "state": "MA",
+      "zip": "02115"
+    }
+  },
+  {
+    "id": "doc-006",
+    "name": "Dr. James O'Connor",
+    "specialty": "Family Medicine",
+    "phone": "+1-512-555-0199",
+    "address": {
+      "street": "3501 Mills Ave",
+      "city": "Austin",
+      "state": "TX",
+      "zip": "78731"
+    }
+  }
+]

@@ -1,0 +1,10 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.git/
+.github/
+.vscode/
+.idea/
+*.md
+!README.md

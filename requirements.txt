@@ -1,0 +1,24 @@
+# Core agent / LLM stack
+langchain>=0.3.0
+langgraph>=0.2.0
+langchain-litellm>=0.1.4
+litellm>=1.50.0
+
+# MCP (Model Context Protocol) server + client
+mcp>=1.2.0
+langchain-mcp-adapters>=0.1.0
+
+# Agent-to-Agent (A2A) protocol + LangGraph bridge
+# Pin a2a-sdk to the 0.3.x line: langgraph-a2a-server 0.1.6 imports
+# DataPart/FilePart/Part from a2a.types, which were removed in a2a-sdk 1.x.
+a2a-sdk>=0.3.7,<1.0
+langgraph-a2a-server>=0.1.6
+
+# Web server stack (used by A2AServer)
+starlette>=0.27.0
+uvicorn>=0.23.0
+fastapi>=0.100.0
+
+# Utilities
+python-dotenv>=1.0.0
+nest-asyncio>=1.6.0
