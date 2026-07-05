@@ -9,6 +9,7 @@ import sys
 from typing import TYPE_CHECKING, Optional
 
 from a2a.types import AgentCapabilities, AgentCard, AgentSkill, Message
+from a2a.types import AgentCapabilities, AgentCard, AgentSkill, Message
 from a2a.utils.message import get_message_text
 from agentstack_sdk.a2a.types import AgentMessage
 from agentstack_sdk.server import Server
@@ -18,6 +19,7 @@ from langchain.agents import create_agent
 from langchain_litellm import ChatLiteLLM
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain_mcp_adapters.sessions import StdioConnection
+
 
 if TYPE_CHECKING:
     from langgraph.graph.state import CompiledStateGraph
@@ -122,7 +124,17 @@ load_dotenv(override=True)
 server = Server()
 
 
-@server.agent()
+@server.agent(
+    skills=[
+        AgentSkill(
+            id="find_healthcare_providers",
+            name="Find Healthcare Providers",
+            description="Finds US doctors, psychiatrists, and other providers by city and state.",
+            tags=["healthcare", "providers", "doctor", "psychiatrist"],
+            examples=["Are there any Psychiatrists in Austin, TX?"],
+        )
+    ]
+)
 async def healthcare_provider_agent(input: Message, context: RunContext):
     """Find US healthcare providers (doctors, psychiatrists, pediatricians, etc.) by city and state."""
     user_text = get_message_text(input)
