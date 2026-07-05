@@ -1,7 +1,34 @@
-# Healthcare Provider Agent (Agent Stack)
+# Healthcare Provider Agent (AgentStack — A2A Leaf Agent)
 
 A2A-compatible LangGraph agent that lists US healthcare providers via an MCP tool.
-Packaged for deployment on [BeeAI Agent Stack](https://agentstack.beeai.dev).
+Packaged for deployment on [BeeAI AgentStack](https://agentstack.beeai.dev).
+
+This is a **specialist / leaf agent**.  It can be called directly by a user
+or invoked by an orchestrator agent (e.g. `patient_advisor_agent`) via the
+A2A protocol.  See the [patient-advisor-agent](../patient-advisor-agent)
+project for an example of agent-to-agent (A2A) communication.
+
+---
+
+## Role in the A2A architecture
+
+```
+User
+ |
+ v  A2A message/send
+patient_advisor_agent (orchestrator)
+ |
+ v  A2A message/send
+healthcare_provider_agent  <-- THIS AGENT
+ |
+ v  MCP tool call
+mcpserver.py (list_doctors)
+ |
+ v
+data/doctors.json
+```
+
+---
 
 ## Project layout
 
@@ -36,5 +63,14 @@ agentstack list
 agentstack run healthcare_provider_agent "Are there any Psychiatrists in Austin, TX?"
 ```
 
-Set runtime env vars (e.g. `OPENAI_API_KEY`, `OPENAI_MODEL`) via the Agent Stack
+Set runtime env vars (e.g. `OPENAI_API_KEY`, `OPENAI_MODEL`) via the AgentStack
 secrets/config interface.
+
+---
+
+## Related agents
+
+| Agent | Repo | Relationship |
+|---|---|---|
+| `healthcare_provider_agent` | This repo | Leaf — answers provider queries directly |
+| `patient_advisor_agent` | [patient-advisor-agent](../patient-advisor-agent) | Orchestrator — calls this agent via A2A |
